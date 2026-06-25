@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>72gaming hub — 等你上线</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@200;300;400;500;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-deep: #0a0a0f;
+    --bg-card: #12121a;
+    --bg-card-hover: #181825;
+    --text-primary: #e8e4dd;
+    --text-secondary: #c5c0b6;
+    --text-muted: #6b6760;
+    --accent: #c8a96e;
+    --accent-glow: rgba(200, 169, 110, 0.12);
+    --accent-bright: #e8d5a3;
+    --neon-blue: #5b9bd5;
+    --neon-purple: #9b7fd4;
+    --border-subtle: rgba(255,255,255,0.06);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', serif;
+    font-weight: 300;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  body { overflow-x: hidden; }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 9999; pointer-events: none;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+  }
+
+  @keyframes fadeUp { from { opacity:0; transform:translateY(40px) } to { opacity:1; transform:translateY(0) } }
+  @keyframes fadeIn { from { opacity:0 } to { opacity:1 } }
+  @keyframes float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-10px) } }
+  @keyframes lineGrow { from { width:0 } to { width:60px } }
+
+  .reveal { opacity:0; transform:translateY(30px); transition:all 0.8s cubic-bezier(0.16,1,0.3,1) }
+  .reveal.visible { opacity:1; transform:translateY(0) }
+
+  section {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10vh 5vw; position: relative; overflow: hidden;
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    text-align: center; align-items: center;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(200,169,110,0.05) 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 80% 70%, rgba(155,127,212,0.03) 0%, transparent 60%),
+                var(--bg-deep);
+  }
+  .hero .logo-mark {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 40%, var(--neon-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero .hero-recruit {
+    font-size: clamp(1.4rem, 5vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 40%, var(--neon-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.25em;
+    animation: fadeUp 1s 0.05s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero .sub-mark {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    animation: fadeUp 0.8s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+    margin-bottom: 2rem;
+  }
+  .hero .divider-line {
+    width: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: lineGrow 1s 0.35s forwards, fadeIn 0.5s 0.35s both;
+    margin: 0 auto 2rem;
+  }
+  .hero .tagline {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 300;
+    color: var(--text-secondary);
+    letter-spacing: 0.06em;
+    animation: fadeUp 0.8s 0.45s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .hero .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.2em; color: var(--text-muted);
+    animation: float 3s ease-in-out infinite; animation-delay: 2s;
+    opacity: 0; transition: opacity 1s;
+  }
+  .hero .scroll-hint.visible { opacity: 0.5 }
+
+  /* ====== FLAT ICONS ====== */
+  .flat-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: 6px;
+    border: 1px solid rgba(200,169,110,0.25);
+    background: rgba(200,169,110,0.04);
+  }
+  .flat-icon svg { width: 18px; height: 18px; stroke: var(--accent); fill: none; stroke-width: 1.5 }
+
+  .flat-icon-sm {
+    width: 32px; height: 32px; border-radius: 5px;
+    border: 1px solid rgba(200,169,110,0.2);
+    background: rgba(200,169,110,0.03);
+  }
+  .flat-icon-sm svg { width: 15px; height: 15px; stroke: var(--accent); fill: none; stroke-width: 1.5 }
+
+  .flat-icon-lg {
+    width: 44px; height: 44px; border-radius: 8px;
+    border: 1px solid rgba(200,169,110,0.25);
+    background: rgba(200,169,110,0.05);
+  }
+  .flat-icon-lg svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5 }
+
+  .section-num {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.25em; color: var(--accent); margin-bottom: 2rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 600; line-height: 1.3; margin-bottom: 2rem; color: var(--text-primary);
+  }
+  .body-text {
+    font-size: clamp(0.95rem, 1.8vw, 1.1rem); color: var(--text-secondary);
+    max-width: 640px; line-height: 2;
+  }
+
+  /* ====== STORY ====== */
+  .story { background: var(--bg-deep); padding-top: 12vh; padding-bottom: 12vh; }
+
+  /* ====== NOT US ====== */
+  .not-us {
+    background: linear-gradient(180deg, var(--bg-deep) 0%, #0c0c16 100%);
+  }
+  .not-us .not-label {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.3em; color: var(--text-secondary); margin-bottom: 3rem; text-transform: uppercase;
+  }
+  .not-us .not-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem; max-width: 900px;
+  }
+  .not-us .not-item {
+    padding: 1.8rem;
+    border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+    background: rgba(255,255,255,0.025);
+    transition: all 0.3s;
+  }
+  .not-us .not-item:hover {
+    border-color: rgba(200,169,110,0.2);
+    background: rgba(200,169,110,0.02);
+  }
+  .not-us .not-item .icon { margin-bottom: 1rem; }
+  .not-us .not-item .text {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.88rem;
+    color: var(--text-secondary); line-height: 1.7;
+  }
+
+  /* ====== VALUES ====== */
+  .values { background: var(--bg-deep); padding-top: 14vh; padding-bottom: 14vh; }
+  .values .section-num { margin-bottom: 3rem; }
+  .values .values-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1.5rem; max-width: 700px;
+  }
+  .values .value-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    transition: all 0.4s;
+    background: rgba(255,255,255,0.01);
+  }
+  .values .value-card:hover {
+    border-color: rgba(200,169,110,0.25);
+    background: rgba(200,169,110,0.02);
+  }
+  .values .value-card .v-num {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.3em; color: var(--text-muted); margin-bottom: 1rem;
+  }
+  .values .value-card .v-title {
+    font-size: 1.4rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.8rem;
+  }
+  .values .value-card .v-desc {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.85rem;
+    color: var(--text-muted); line-height: 1.8;
+  }
+
+  /* ====== ABOUT ====== */
+  .about {
+    background: linear-gradient(180deg, #0c0c16 0%, var(--bg-deep) 100%);
+    padding-top: 12vh; padding-bottom: 12vh;
+  }
+  .about .info-tags {
+    display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.5rem;
+  }
+  .about .info-tag {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.78rem;
+    color: var(--accent); padding: 0.4rem 1rem;
+    border: 1px solid rgba(200,169,110,0.25); border-radius: 100px; letter-spacing: 0.05em;
+  }
+
+  /* ====== POSITIONS ====== */
+  .positions { background: var(--bg-deep); padding-top: 14vh; padding-bottom: 8vh; }
+  .positions .section-subtitle {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.9rem;
+    color: var(--text-muted); margin-bottom: 4rem; letter-spacing: 0.05em;
+  }
+  .positions .job-cards {
+    display: flex; flex-direction: column; gap: 2rem; max-width: 800px;
+  }
+  .positions .job-card {
+    border: 1px solid var(--border-subtle); border-radius: 8px;
+    padding: 2.5rem;
+    background: rgba(255,255,255,0.01);
+    transition: all 0.4s; cursor: default;
+  }
+  .positions .job-card:hover {
+    border-color: rgba(200,169,110,0.2);
+    background: rgba(200,169,110,0.02);
+    transform: translateY(-2px);
+  }
+  .positions .job-card .job-header {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 1.5rem; padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .positions .job-card .job-title {
+    font-size: 1.5rem; font-weight: 600; color: var(--text-primary);
+  }
+  .positions .job-card .job-salary {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.9rem;
+    color: var(--accent); letter-spacing: 0.03em;
+  }
+  .positions .job-card .job-desc {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.88rem;
+    color: var(--text-secondary); line-height: 1.9;
+  }
+  .positions .job-card .job-desc ul { list-style: none; padding: 0; }
+  .positions .job-card .job-desc ul li {
+    padding: 0.35rem 0; padding-left: 1.2rem; position: relative;
+  }
+  .positions .job-card .job-desc ul li::before {
+    content: '—'; position: absolute; left: 0; color: var(--accent); opacity: 0.5;
+  }
+  .positions .job-card .job-highlight {
+    margin-top: 1.5rem; padding: 1rem 1.2rem;
+    background: rgba(200,169,110,0.04); border-left: 2px solid var(--accent);
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.82rem;
+    color: var(--accent-bright); line-height: 1.7;
+  }
+
+  /* ====== BENEFITS 8-CARD ====== */
+  .benefits {
+    background: linear-gradient(180deg, var(--bg-deep) 0%, #0c0c16 100%);
+    padding-top: 12vh; padding-bottom: 14vh;
+  }
+  .benefits .section-num { margin-bottom: 2rem; }
+  .benefits .benefits-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 600;
+    margin-bottom: 3rem; color: var(--text-primary);
+  }
+  .benefits .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .benefits .benefit-card {
+    padding: 1.8rem 1.5rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.015);
+    transition: all 0.3s;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .benefits .benefit-card:hover {
+    border-color: rgba(200,169,110,0.18);
+    background: rgba(200,169,110,0.025);
+  }
+  .benefits .benefit-card .b-icon { flex-shrink: 0; margin-top: 2px; }
+  .benefits .benefit-card .b-text {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+
+  /* ====== CTA ====== */
+  .cta {
+    text-align: center; align-items: center;
+    background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,169,110,0.08) 0%, transparent 70%),
+                var(--bg-deep);
+    padding-top: 14vh; padding-bottom: 14vh;
+  }
+  .cta .cta-tag {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.35em; color: var(--text-muted); margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  .cta .cta-title {
+    font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700;
+    line-height: 1.2; margin-bottom: 1rem; color: var(--text-primary);
+  }
+  .cta .cta-email {
+    font-family: 'Noto Sans SC', sans-serif; font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--accent); letter-spacing: 0.05em; margin-bottom: 2rem; word-break: break-all;
+  }
+  .cta .cta-divider {
+    width: 60px; height: 1px; background: var(--accent);
+    margin: 0 auto 2rem; opacity: 0.4;
+  }
+  .cta .cta-note {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.85rem;
+    color: var(--text-muted); max-width: 500px; margin: 0 auto; line-height: 1.8;
+  }
+
+  /* ====== FOOTER ====== */
+  .footer {
+    min-height: 40vh; text-align: center; align-items: center;
+    justify-content: flex-end; padding-bottom: 6vh; background: var(--bg-deep);
+  }
+  .footer .end-quote {
+    font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 300;
+    background: linear-gradient(135deg, var(--accent-bright) 0%, var(--accent) 40%, var(--neon-blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-style: italic; margin-bottom: 2rem;
+  }
+  .footer .end-mark {
+    font-size: 2.5rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .footer .end-sub {
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.3em; color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    section { padding: 8vh 6vw; }
+    .positions .job-card { padding: 1.5rem; }
+    .positions .job-card .job-header { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
+    .not-us .not-grid { grid-template-columns: 1fr; }
+    .benefits .benefits-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="logo-mark">72gaming hub</div>
+  <div class="hero-recruit">72电竞游戏平台招人纳新开始啦</div>
+  <div class="sub-mark">游戏 · 技术 · 人</div>
+  <div class="divider-line"></div>
+  <div class="scroll-hint reveal" style="animation-delay: 2.5s;">向下滑动，了解我们</div>
+</section>
+
+<!-- ===== STORY ===== -->
+<section class="story">
+  <div class="section-num reveal">/ 01</div>
+  <h2 class="section-title reveal">从连接游戏玩家的社区构想开始</h2>
+  <div class="body-text reveal">
+    <p>从最初连接游戏玩家的社区构想，到决定做游戏陪玩平台并投入研发，我们一直相信：好的产品不需要花哨的概念包装，扎实的技术底子和对玩家体验的死磕，才是唯一的通行证。</p>
+    <p style="margin-top:1.5rem;">72电竞不是大厂，没有几轮融资的光环，也没有铺天盖地的品牌广告。我们是一家从网吧软件研发和计算机硬件领域一路摸过来的研发团队——我们懂机器、懂网络、懂游戏，更懂坐在屏幕前那个人的真实需求。</p>
+    <p style="margin-top:1.5rem;">市场上有比心这样的行业前辈，有东东电竞这样的后起之秀——我们尊敬每一个认真做事的同行。但也正因为看到了这个赛道里还有太多「重流量、轻体验」「重包装、轻技术」的玩法，我们才更坚定地想走一条自己的路：用技术和服务说话，让玩家真正觉得「这平台好用」。</p>
+  </div>
+</section>
+
+<!-- ===== NOT US ===== -->
+<section class="not-us">
+  <div class="not-label reveal">/ 如果你抱着这样的期待</div>
+  <div class="not-grid">
+    <div class="not-item reveal">
+      <div class="icon">
+        <span class="flat-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </span>
+      </div>
+      <div class="text">想来电竞圈「混个脸熟」，对技术一窍不通也不想学</div>
+    </div>
+    <div class="not-item reveal">
+      <div class="icon">
+        <span class="flat-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </span>
+      </div>
+      <div class="text">觉得游戏行业就是边玩边赚钱，对工作成果没有交付标准</div>
+    </div>
+    <div class="not-item reveal">
+      <div class="icon">
+        <span class="flat-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+      </div>
+      <div class="text">习惯「等需求」而不是「找问题」，等着别人告诉你该做什么</div>
+    </div>
+    <div class="not-item reveal">
+      <div class="icon">
+        <span class="flat-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </span>
+      </div>
+      <div class="text">受不了数据反馈和持续迭代，觉得「差不多就行」</div>
+    </div>
+    <div class="not-item reveal">
+      <div class="icon">
+        <span class="flat-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </span>
+      </div>
+      <div class="text">把「主播」理解成对着镜头聊天、把「运营」理解成拉群发红包</div>
+    </div>
+  </div>
+  <p style="font-family:'Noto Sans SC',sans-serif;font-size:0.85rem;color:var(--text-muted);margin-top:2.5rem;max-width:540px;" class="reveal">那我们可能不是你要找的团队。</p>
+</section>
+
+<!-- ===== FOUR VALUES ===== -->
+<section class="values">
+  <div class="section-num reveal">/ 02</div>
+  <h2 style="font-size:clamp(1.8rem,4vw,2.4rem);font-weight:600;margin-bottom:3rem;color:var(--text-primary);" class="reveal">
+    我们最看重的四样东西<br><span style="font-size:0.85rem;font-weight:300;color:var(--text-muted);font-family:'Noto Sans SC',sans-serif;">排名不分先后，缺一不可</span>
+  </h2>
+  <div class="values-grid">
+    <div class="value-card reveal"><div class="v-num">壹</div><div class="v-title">硬实力</div><div class="v-desc">技术底子扎实，拿结果说话</div></div>
+    <div class="value-card reveal"><div class="v-num">贰</div><div class="v-title">玩家视角</div><div class="v-desc">永远站在用户那一边想问题</div></div>
+    <div class="value-card reveal"><div class="v-num">叁</div><div class="v-title">自驱力</div><div class="v-desc">不等不靠，不留烂摊子，主动破局</div></div>
+    <div class="value-card reveal"><div class="v-num">肆</div><div class="v-title">极致追求</div><div class="v-desc">从代码到体验没有「差不多」这三个字</div></div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about">
+  <div class="section-num reveal">/ 03</div>
+  <h2 class="section-title reveal">我们是谁</h2>
+  <div class="body-text reveal">
+    <p>72电竞游戏平台，深耕网吧应用层软件与计算机硬件领域数年。我们做的事很纯粹：从网吧场景出发，打造一个连接玩家、内容创作者和技术服务的电竞互动平台。类似于比心、东东电竞——但我们有自己的差异化：硬件基因带来的技术壁垒，和网吧场景积累的真实用户洞察。</p>
+    <p style="margin-top:1.5rem;">团队不大，但每个人都能独立扛事。不画饼，不整虚的，唯一的目标是：让产品本身成为最好的代言。</p>
+  </div>
+  <div class="info-tags reveal">
+    <span class="info-tag">办公地址：武汉光谷区</span>
+    <span class="info-tag">远程办公可谈</span>
+  </div>
+</section>
+
+<!-- ===== POSITIONS ===== -->
+<section class="positions">
+  <div class="section-num reveal">/ 04</div>
+  <h2 class="section-title reveal">正在招的三个岗位</h2>
+  <p class="section-subtitle reveal">都绕不开一个核心词——「行动力」。毕竟在电竞圈，菜就是原罪，慢也是。</p>
+
+  <div class="job-cards">
+    <!-- 游戏主播 -->
+    <div class="job-card reveal">
+      <div class="job-header">
+        <span class="flat-icon-lg">
+          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </span>
+        <div>
+          <div class="job-title">一、游戏主播</div>
+          <div class="job-salary">底薪 + 流水分成，上不封顶（全职/兼职可谈）</div>
+        </div>
+      </div>
+      <div class="job-desc">
+        <p style="margin-bottom:0.8rem;">如果你不是「随便播播」，而是把直播当成一件需要认真打磨的内容产品，那我们在找你：</p>
+        <ul>
+          <li><strong>内容策划能力：</strong>不只是开游戏、开摄像头——你需要有自己的直播节奏设计、互动脚本和节目化思维。懂什么时候该秀操作，什么时候该造梗，什么时候该和弹幕认真聊。</li>
+          <li><strong>技术要求：</strong>熟悉主流电竞游戏（英雄联盟/无畏契约/永劫无间/三角洲行动等至少1-2款），段位不低于钻石，能边打边讲，有复盘意识。</li>
+          <li><strong>设备素养：</strong>我们是做硬件的团队——你至少得懂基本的推流设置、OBS调参、音画同步排查。别让技术问题吃掉你的直播状态。</li>
+          <li><strong>数据自觉：</strong>关注直播间的流量漏斗（曝光→点击→停留→互动→转化），能根据数据反馈调整内容方向，不是「播完就完了」。</li>
+        </ul>
+      </div>
+      <div class="job-highlight">加分项：有陪玩/语聊类平台直播经验，或自有粉丝基础，或能出镜有镜头表现力。</div>
+    </div>
+
+    <!-- 平台运营 -->
+    <div class="job-card reveal">
+      <div class="job-header">
+        <span class="flat-icon-lg">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+        </span>
+        <div>
+          <div class="job-title">二、平台运营</div>
+          <div class="job-salary">8K–15K/月</div>
+        </div>
+      </div>
+      <div class="job-desc">
+        <p style="margin-bottom:0.8rem;">如果你是那种看到数据波动就睡不着觉、看到用户反馈就想马上动手改的人，来聊聊：</p>
+        <ul>
+          <li><strong>用户运营：</strong>负责平台用户增长与留存策略。从新用户注册、首单转化到老用户召回，每一步都要有清晰的数据指标和运营动作。</li>
+          <li><strong>内容运营：</strong>策划并执行平台内活动——赛事、水友赛、大神挑战赛、节日主题活动等。不仅要想得到，更要落得了地，盯得住执行细节。</li>
+          <li><strong>社区运营：</strong>维护平台内用户生态，制定社区规则，处理用户纠纷，激活核心用户群体。你不是「客服」，你是社区氛围的塑造者。</li>
+          <li><strong>数据分析：</strong>熟练使用Excel/SQL，能独立跑数据、做报表、写复盘。对用户行为漏斗（曝光→点击→注册→付费→复购）有自己的分析框架。</li>
+        </ul>
+      </div>
+      <div class="job-highlight">加分项：有游戏陪玩/电竞社交平台运营经验，或熟悉抖音/快手/B站等内容平台的运营逻辑，或有社群裂变增长的成功案例。</div>
+    </div>
+
+    <!-- 渠道推广 -->
+    <div class="job-card reveal">
+      <div class="job-header">
+        <span class="flat-icon-lg">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <div>
+          <div class="job-title">三、渠道推广</div>
+          <div class="job-salary">7K–14K/月 + 绩效奖金</div>
+        </div>
+      </div>
+      <div class="job-desc">
+        <p style="margin-bottom:0.8rem;">如果你相信好产品需要被更多人看到，而且你有办法让这件事高效发生——这个岗位等你来：</p>
+        <ul>
+          <li><strong>渠道投放：</strong>负责抖音/快手/小红书/B站等平台的信息流投放与效果优化。熟悉巨量引擎、磁力引擎等投放后台，能独立管理月均预算并持续优化ROI。</li>
+          <li><strong>KOL/KOC合作：</strong>拓展并维护游戏类达人资源，策划合作方案（测评、直播推广、内容植入等），跟踪合作效果并沉淀方法论。</li>
+          <li><strong>网吧地推：</strong>利用我们已有的网吧渠道基础，设计线下推广策略——海报、开机广告、店内活动等。不是发传单，是有策略的地面渗透。</li>
+          <li><strong>增长实验：</strong>持续测试新渠道、新素材、新玩法——从ASO到社群裂变，从SEO到异业合作，你要对一切能带来用户的手段保持好奇。</li>
+        </ul>
+      </div>
+      <div class="job-highlight">加分项：有游戏/电竞行业推广经验，有可展示的投放案例和数据，或熟悉网吧/网咖渠道资源。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS 8-CARD ===== -->
+<section class="benefits">
+  <div class="section-num reveal">/ 05</div>
+  <h2 class="benefits-title reveal">我们能给的</h2>
+  <div class="benefits-grid">
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </span>
+      </div>
+      <div class="b-text">弹性工作时间，拒绝形式主义加班</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </span>
+      </div>
+      <div class="b-text">绩效奖金 + 年终奖励，结果越好拿得越多</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </span>
+      </div>
+      <div class="b-text">免费游戏账号 &amp; 硬件设备支持</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+      </div>
+      <div class="b-text">舒适办公环境，电竞椅+双屏是标配</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </span>
+      </div>
+      <div class="b-text">和团队一起从0到1的成长机会</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </span>
+      </div>
+      <div class="b-text">扁平架构，你的想法能直接被听到</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
+      </div>
+      <div class="b-text">定期团建（真打游戏，不是尬聊团建）</div>
+    </div>
+    <div class="benefit-card reveal">
+      <div class="b-icon">
+        <span class="flat-icon flat-icon-sm">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </span>
+      </div>
+      <div class="b-text">参与产品全流程，不只是「执行者」</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <div class="cta-tag reveal">/ 投递方式</div>
+  <h2 class="cta-title reveal">怎么让我们找到你</h2>
+  <div style="margin-top:2rem;" class="reveal">
+    <p style="font-family:'Noto Sans SC',sans-serif;font-size:1rem;color:var(--text-primary);margin-bottom:1.2rem;">
+      请将 简历 + 作品/案例 发送至
+    </p>
+    <p class="cta-email" style="margin-bottom:0.8rem;"><strong>scarlett.123@foxmail.com</strong></p>
+    <p style="font-family:'Noto Sans SC',sans-serif;font-size:0.78rem;color:var(--text-secondary);margin-bottom:1.5rem;">
+      邮件主题：「72电竞 + 应聘岗位 + 姓名」
+    </p>
+    <div style="font-family:'Noto Sans SC',sans-serif;font-size:0.78rem;color:var(--text-secondary);margin-bottom:1rem;line-height:1.8;">
+      <p>主播岗：直播切片 / 录屏回放（至少2段，展示不同内容风格）</p>
+      <p>运营岗：过往运营案例 / 数据分析报告 / 活动策划案</p>
+      <p>推广岗：投放数据截图 / 合作案例 / 增长方法论文档</p>
+    </div>
+    <div class="cta-divider"></div>
+    <div class="cta-note reveal">
+      <p style="margin-bottom:0.8rem;">没有作品？没问题。但我们希望你在邮件里至少聊清楚一件事：你做过什么让我们觉得「这人能打」的事。</p>
+      <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:1.5rem;line-height:2;">
+        没有HR海筛，没有冗长的笔试，没有无意义的群面。<br>
+        你投递的每一封邮件，创始人会亲自看。<br>
+        合适的人，我们会直接加你微信聊——不绕弯子，不套模板。<br>
+        创业团队，效率是一切。好的伙伴，值得用最快的速度抓住。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<section class="footer">
+  <p class="end-quote reveal">游戏不只是消遣。<br>它是几亿人的热爱，是值得被认真对待的产业。</p>
+  <div class="end-mark reveal">72电竞，等你上线。</div>
+</section>
+
+<script>
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -20px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
+</script>
+
+</body>
+</html>
