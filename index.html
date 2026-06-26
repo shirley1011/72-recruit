@@ -139,6 +139,7 @@
     width: 44px; height: 44px; border-radius: 8px;
     border: 1px solid rgba(200,169,110,0.25);
     background: rgba(200,169,110,0.05);
+    display: inline-flex; align-items: center; justify-content: center;
   }
   .flat-icon-lg svg { width: 22px; height: 22px; stroke: var(--accent); fill: none; stroke-width: 1.5 }
 
@@ -182,7 +183,7 @@
   }
   .not-us .not-item .icon { margin-bottom: 1rem; }
   .not-us .not-item .text {
-    font-family: 'Noto Sans SC', sans-serif; font-size: 0.88rem;
+    font-family: 'Noto Sans SC', sans-serif; font-size: 0.72rem;
     color: var(--text-secondary); line-height: 1.7;
   }
 
@@ -234,7 +235,7 @@
   .positions { background: var(--bg-deep); padding-top: 14vh; padding-bottom: 8vh; }
   .positions .section-subtitle {
     font-family: 'Noto Sans SC', sans-serif; font-size: 0.9rem;
-    color: var(--text-muted); margin-bottom: 4rem; letter-spacing: 0.05em;
+    color: var(--text-primary); margin-bottom: 4rem; letter-spacing: 0.05em;
   }
   .positions .job-cards {
     display: flex; flex-direction: column; gap: 2rem; max-width: 800px;
@@ -292,7 +293,7 @@
   }
   .benefits .benefits-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 1.2rem;
     max-width: 720px;
     margin: 0 auto;
@@ -359,7 +360,7 @@
     font-style: italic; margin-bottom: 2rem;
   }
   .footer .end-mark {
-    font-size: 2.5rem; font-weight: 900;
+    font-size: clamp(1.5rem, 5vw, 2.8rem); font-weight: 700; white-space: nowrap;
     background: linear-gradient(135deg, var(--accent-bright), var(--accent));
     -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     margin-bottom: 1rem;
@@ -369,12 +370,15 @@
     letter-spacing: 0.3em; color: var(--text-muted);
   }
 
+  @media (min-width: 768px) {
+    .benefits .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
   @media (max-width: 640px) {
     section { padding: 8vh 6vw; }
     .positions .job-card { padding: 1.5rem; }
     .positions .job-card .job-header { flex-direction: column; gap: 0.3rem; align-items: flex-start; }
     .not-us .not-grid { grid-template-columns: 1fr; }
-    .benefits .benefits-grid { grid-template-columns: 1fr 1fr; }
   }
 </style>
 </head>
@@ -445,7 +449,7 @@
       <div class="text">把「主播」理解成对着镜头聊天、把「运营」理解成拉群发红包</div>
     </div>
   </div>
-  <p style="font-family:'Noto Sans SC',sans-serif;font-size:0.85rem;color:var(--text-muted);margin-top:2.5rem;max-width:540px;" class="reveal">那我们可能不是你要找的团队。</p>
+  <p style="font-family:'Noto Serif SC',serif;font-size:1rem;font-weight:400;color:var(--accent);margin-top:2.5rem;max-width:540px;" class="reveal">那我们可能不是你要找的团队。</p>
 </section>
 
 <!-- ===== FOUR VALUES ===== -->
@@ -480,14 +484,14 @@
 <section class="positions">
   <div class="section-num reveal">/ 04</div>
   <h2 class="section-title reveal">正在招的三个岗位</h2>
-  <p class="section-subtitle reveal">都绕不开一个核心词——「行动力」。毕竟在电竞圈，菜就是原罪，慢也是。</p>
+  <p class="section-subtitle reveal">都绕不开一个核心词——「行动力」。<br>毕竟在电竞圈，菜就是原罪，慢也是。</p>
 
   <div class="job-cards">
     <!-- 游戏主播 -->
     <div class="job-card reveal">
       <div class="job-header">
         <span class="flat-icon-lg">
-          <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-6 6.93V20h3v2H8v-2h3v-2.07A7 7 0 0 1 5 11v-1h2v1a5 5 0 0 0 10 0v-1z"/></svg>
         </span>
         <div>
           <div class="job-title">一、游戏主播</div>
@@ -510,7 +514,7 @@
     <div class="job-card reveal">
       <div class="job-header">
         <span class="flat-icon-lg">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         </span>
         <div>
           <div class="job-title">二、平台运营</div>
@@ -533,7 +537,7 @@
     <div class="job-card reveal">
       <div class="job-header">
         <span class="flat-icon-lg">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="16" y2="11" stroke-width="2.5"/><line x1="8" y1="11" x2="10" y2="11" stroke-width="2.5"/></svg>
         </span>
         <div>
           <div class="job-title">三、渠道推广</div>
